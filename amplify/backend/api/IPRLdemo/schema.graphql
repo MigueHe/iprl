@@ -1,0 +1,64 @@
+type Nota @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  contenido: String!
+  alumnoID: ID! @index(name: "byAlumno")
+}
+
+type ConvenioPago @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  descripcion: String!
+  fecha_inicio: AWSDate!
+  fecha_fin: AWSDate!
+}
+
+type Pago @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  fecha_pago: AWSDate!
+  monto_pagado: Float!
+  metodo_pago: String!
+  referencia: String!
+  factura_emitida: Boolean!
+  conceptopagoID: ID! @index(name: "byConceptoPago")
+  semestreID: ID! @index(name: "bySemestre")
+  alumnoID: ID! @index(name: "byAlumno")
+}
+
+type ConceptoPago @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  nombre_concepto: String
+  monto_base: Float!
+  id_pago: [Pago] @hasMany(indexName: "byConceptoPago", fields: ["id"])
+}
+
+type Semestre @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  numero: Int!
+  cicloescolarID: ID! @index(name: "byCicloEscolar")
+  id_pago: [Pago] @hasMany(indexName: "bySemestre", fields: ["id"])
+}
+
+type CicloEscolar @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  anio_inicio: AWSDate!
+  anio_fin: AWSDate!
+  id_semestre: [Semestre] @hasMany(indexName: "byCicloEscolar", fields: ["id"])
+}
+
+type DatosFacturacion @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  rfc: String!
+  razon_social: String!
+  direccion: String!
+  correo_facturacion: String!
+}
+
+type Alumno @model @auth(rules: [{allow: public}]) {
+  id: ID!
+  matricula: String!
+  nombre: String!
+  beca_porcentaje: Float
+  id_datos_fact: DatosFacturacion @hasOne
+  id_pago: [Pago] @hasMany(indexName: "byAlumno", fields: ["id"])
+  id_convenio: ConvenioPago @hasOne
+  id_notas: [Nota] @hasMany(indexName: "byAlumno", fields: ["id"])
+}

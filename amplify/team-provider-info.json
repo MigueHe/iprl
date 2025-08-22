@@ -1,0 +1,15 @@
+{
+  "staging": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-iprldemo-staging-33157-authRole",
+      "UnauthRoleArn": "arn:aws:iam::717279706337:role/amplify-iprldemo-staging-33157-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::717279706337:role/amplify-iprldemo-staging-33157-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-iprldemo-staging-33157-deployment",
+      "UnauthRoleName": "amplify-iprldemo-staging-33157-unauthRole",
+      "StackName": "amplify-iprldemo-staging-33157",
+      "StackId": "arn:aws:cloudformation:us-east-1:717279706337:stack/amplify-iprldemo-staging-33157/98740a70-7476-11f0-8876-0affe1cc4a03",
+      "AmplifyAppId": "daapebbnmrya8"
+    }
+  }
+}

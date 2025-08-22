@@ -1,0 +1,10 @@
+export { default as Dashboard } from './Dashboard';
+export { default as AlumnoManager } from './AlumnoManager';
+export { default as ConceptoManager } from './ConceptoManager';
+export { default as CicloManager } from './CicloManager';
+export { default as ConvenioManager } from './ConvenioManager';
+export { default as FacturacionManager } from './FacturacionManager';
+export { default as PagoManager } from './PagoManager';
+export { default as SemestreManager } from './SemestreManager';
+export { default as NotaManager } from './NotaManager';
+export { default as AsignacionSemestre } from './AsignacionSemestre';
